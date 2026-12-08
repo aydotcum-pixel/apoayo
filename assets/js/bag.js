@@ -24,7 +24,6 @@
   dots.innerHTML = D.map((d, i) => `<button type="button" data-i="${i}" aria-label="${d.t}"></button>`).join('');
   const pts = [...map.querySelectorAll('.pt')];
   const dbs = [...dots.querySelectorAll('button')];
-  const pad = (n) => String(n).padStart(2, '0');
 
   let cur = 0;
   const show = (i, zoom) => {
@@ -33,7 +32,7 @@
     card.classList.remove('is-swap'); void card.offsetWidth; card.classList.add('is-swap');
     card.innerHTML =
       `<div class="arch"><img src="assets/img/${d.img}.webp" alt="Close-up: ${d.t.toLowerCase()}" width="600" height="600"></div>` +
-      `<div><span class="n">${pad(cur + 1)} / ${pad(D.length)}</span><h3>${d.t}</h3><p>${d.p}</p></div>`;
+      `<div><span class="n">${cur + 1} of ${D.length}</span><h3>${d.t}</h3><p>${d.p}</p></div>`;
     pts.forEach((b, k) => b.setAttribute('aria-pressed', String(k === cur)));
     dbs.forEach((b, k) => b.setAttribute('aria-current', String(k === cur)));
     if (zoom) {
