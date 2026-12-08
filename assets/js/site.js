@@ -79,10 +79,23 @@
   });
   const targets = document.querySelectorAll('[data-reveal], .lines');
   if ('IntersectionObserver' in window && !reduce) {
+    /* An arch reveal starts fully clipped (clip-path: inset(100% 0 0 0)). Chrome measures
+       intersection after clip-path, so the clipped arch never "enters" and stayed blank.
+       Watch its unclipped parent instead and reveal the arch when that enters. */
+    const proxy = new Map();
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        (proxy.get(e.target) || [e.target]).forEach((t) => t.classList.add('is-in'));
+        io.unobserve(e.target);
+      });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    targets.forEach((t) => io.observe(t));
+    targets.forEach((t) => {
+      const watch = t.dataset.reveal === 'arch' && t.parentElement ? t.parentElement : t;
+      if (!proxy.has(watch)) proxy.set(watch, []);
+      proxy.get(watch).push(t);
+      io.observe(watch);
+    });
   } else {
     targets.forEach((t) => t.classList.add('is-in'));
   }
@@ -149,6 +162,44 @@
     addEventListener('resize', tick);
     img.complete ? tick() : img.addEventListener('load', tick);
   }
+
+  /* ---------- films: play muted while on screen; sound only when asked ---------- */
+  document.querySelectorAll('[data-film]').forEach((fig) => {
+    const v = fig.querySelector('video');
+    const play = fig.querySelector('.film-play');
+    const snd = fig.querySelector('.film-sound');
+    const sndL = snd && snd.querySelector('.film-sound-l');
+    if (!v) return;
+    let visible = false, wanted = !reduce; // reduced motion: nothing moves until asked
+    const sync = () => fig.classList.toggle('is-playing', !v.paused);
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    const go = () => { if (v.preload === 'none') v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => sync()); };
+    const setSound = (on) => {
+      v.muted = !on;
+      if (snd) { snd.setAttribute('aria-pressed', String(on)); if (sndL) sndL.textContent = on ? 'Sound off' : 'Play with sound'; }
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && wanted) go(); else if (!visible) { v.pause(); if (!v.muted) setSound(false); }
+      }, { threshold: 0.35 }).observe(fig);
+    }
+    play && play.addEventListener('click', () => { wanted = true; go(); });
+    v.addEventListener('click', () => { if (v.paused) { wanted = true; go(); } else { wanted = false; v.pause(); } });
+    snd && snd.addEventListener('click', () => {
+      const on = v.muted;
+      setSound(on);
+      if (on) { wanted = true; v.currentTime = 0; go(); }
+    });
+  });
+
+  /* a short silent loop (home, Story door): runs only while on screen */
+  document.querySelectorAll('video[data-loop]').forEach((v) => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    }, { threshold: 0.2 }).observe(v);
+  });
 
   /* ---------- year ---------- */
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
