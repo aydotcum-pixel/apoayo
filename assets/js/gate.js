@@ -290,7 +290,11 @@
     input.removeAttribute('aria-invalid');
     const b = form.querySelector('button'); b.disabled = true;
     try {
-      await window.ApoAyo.send('First access · ' + input.value.trim(), { email: input.value.trim(), list: 'First access' });
+      const email = input.value.trim();
+      // the Studio keeps the list; the email to hello@apoayo.com is the courtesy copy
+      const saved = await window.ApoAyo.api('/api/signup', { email, list: 'First access' }).then(() => true, () => false);
+      const mailed = await window.ApoAyo.send('First access · ' + email, { email, list: 'First access' }).then(() => true, () => false);
+      if (!saved && !mailed) throw new Error('not delivered');
       try { localStorage.setItem('apoayo_email', input.value.trim()); } catch (_) {}
       gate.classList.add('is-joined');
       gate.querySelector('.gate-thanks').focus?.();

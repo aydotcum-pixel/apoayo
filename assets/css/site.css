@@ -410,7 +410,6 @@ html:not(.js) .gate, .gate-seen .gate { display: none; }
 }
 .hero-in { position: absolute; left: 0; right: 0; bottom: clamp(52px, 11vh, 132px); }
 .hero-copy { max-width: 640px; display: grid; gap: clamp(18px, 2vw, 28px); justify-items: start; }
-.hero-wm { width: min(440px, 74vw); color: var(--cream); }
 .hero h1 { font-size: clamp(56px, 7.4vw, 120px); font-style: italic; line-height: .95; letter-spacing: -.03em; }
 .hero-sub { font: 300 clamp(20px, 1.7vw, 25px)/1.45 var(--serif); color: rgba(246, 241, 231, .9); max-width: 26em; }
 .hero-meta { font: 400 11px/1.6 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-lt); }
@@ -690,7 +689,21 @@ html:not(.js) .gate, .gate-seen .gate { display: none; }
 .nums button:hover { background: var(--white); color: var(--ink); }
 .nums button[aria-pressed=true] { background: var(--night); color: var(--gold-lt); }
 .nums button[aria-pressed=true]::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(201, 162, 39, .7); }
-.nums-legend { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.nums button:disabled { cursor: default; }
+.nums button.is-open { color: var(--ink); font-weight: 400; }
+.nums button.is-open[aria-pressed=true] { color: var(--gold-lt); }
+.nums button.is-open:not([aria-pressed=true])::before { content: ""; position: absolute; left: 50%; bottom: 18%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--gold); }
+.nums button.is-taken { color: rgba(95, 90, 81, .55); background: rgba(20, 21, 27, .045); }
+.nums button.is-later { color: rgba(95, 90, 81, .38); }
+.nums button.is-taken:hover, .nums button.is-later:hover { background: rgba(20, 21, 27, .045); color: inherit; }
+.nums button.is-later:hover { background: transparent; color: rgba(95, 90, 81, .38); }
+.nums-legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+.nums-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border: 1px solid var(--line); position: relative; }
+.nums-legend .k-open::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--gold); }
+.nums-legend .k-taken { background: rgba(20, 21, 27, .09); }
+.release { margin: -18px 0 clamp(26px, 3vw, 40px); font: italic 400 clamp(19px, 1.6vw, 23px)/1.4 var(--serif); color: var(--gold-dk); }
+.release b { font-style: normal; font-weight: 500; color: var(--toile); font-variant-numeric: lining-nums; }
+.no-big b:empty::before { content: "\00a0"; }
 
 .hold { position: sticky; top: calc(var(--hd) + 24px); background: var(--night); color: var(--cream); padding: clamp(28px, 3.6vw, 56px); isolation: isolate; overflow: hidden; }
 .hold::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 60% at 100% 0%, rgba(35, 64, 142, .6), transparent 70%); }

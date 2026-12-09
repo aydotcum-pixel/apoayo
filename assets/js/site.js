@@ -6,10 +6,13 @@
      Form delivery. Every form on the site posts here.
      FormSubmit forwards each submission to hello@apoayo.com.
      The FIRST submission triggers a one-time activation email to that
-     inbox: click "Activate" in it and every later submission arrives.
+     inbox: it was activated on 8 Dec 2026, so every submission now arrives.
      To use Formspree instead, set ENDPOINT to https://formspree.io/f/<your-id>
      --------------------------------------------------------------- */
-  const ENDPOINT = 'https://formsubmit.co/ajax/hello@apoayo.com';
+  const ENDPOINT = 'https://formsubmit.co/ajax/ef0886f0679bb36a436b31bc82cdf722';
+  /* Numbers, holds and sign-ups live in the Apo Ayo Studio service (Cloudflare Worker + D1).
+     The Studio itself: https://apoayo.chefayode.workers.dev/studio */
+  const API = 'https://apoayo.chefayode.workers.dev';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ApoAyo = (window.ApoAyo = { reduce });
@@ -28,6 +31,20 @@
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return true;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  ApoAyo.api = async (path, body) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(API + path, body
+        ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal }
+        : { signal: ctrl.signal, cache: 'no-store' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { const e = new Error(data.message || 'HTTP ' + res.status); e.data = data; e.status = res.status; throw e; }
+      return data;
     } finally {
       clearTimeout(timer);
     }

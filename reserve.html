@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261208d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261208e">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('apoayo_gate_seen')==='1'&&!/[?&]gate\b/.test(location.search))document.documentElement.classList.add('gate-seen')}catch(e){}</script>
-<script src="assets/js/site.js?v=20261208d" defer></script>
-<script src="assets/js/reserve.js?v=20261208d" defer></script>
+<script src="assets/js/site.js?v=20261208e" defer></script>
+<script src="assets/js/reserve.js?v=20261208e" defer></script>
 </head>
 <body class="page-reserve">
 <a class="skip" href="#main">Skip to content</a>
@@ -63,16 +63,17 @@
     <div class="edition">
       <h2 class="h2 lines" id="edition-title"><span class="ln"><span>One hundred bags,</span></span><span class="ln"><span><em>numbered by hand.</em></span></span></h2>
       <p class="lead" data-reveal>Choose your number. When the first bags are finished, you will be invited before anyone else.</p>
-      <div class="no-big" data-reveal aria-live="polite"><span>No.</span><b id="no-big">027</b></div>
-      <div class="nums" id="nums" role="group" aria-label="Choose your number, 1 to 100" data-reveal></div>
-      <div class="nums-legend"><span>1</span><span>100</span></div>
+      <p class="release" id="release" aria-live="polite" data-reveal>Opening the numbers&hellip;</p>
+      <div class="no-big" data-reveal aria-live="polite"><span>No.</span><b id="no-big"></b></div>
+      <div class="nums" id="nums" role="group" aria-label="Choose your number" data-reveal></div>
+      <div class="nums-legend" aria-hidden="true"><span><i class="k-open"></i>Open now</span><span><i class="k-taken"></i>Taken</span><span><i class="k-later"></i>A later release</span></div>
     </div>
 
     <div class="hold" id="hold" data-reveal style="--d:.15s">
       <form novalidate>
         <h3>Hold your number</h3>
         <p class="note">Complete with the silk twilly and four hand-set brooches. <b>Holding a number is free.</b></p>
-        <input type="hidden" name="number" id="number" value="No. 027">
+        <input type="hidden" name="number" id="number" value="">
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
         <fieldset class="field">
